@@ -1,13 +1,25 @@
 [mgr]
 show_hidden    = true
-sort_dir_first = true
+#sort_dir_first = true
 linemode = "size"
 
 [opener]
 edit = [
-  { run = "vim \"$@\"", block = true }
+  { run = "vim %s", block = true }
 ]
+zed = [
+  { run = "zeditor %s", orphan = true, desc = "Zed" }
+]
+openshot = [
+  { run = "openshot-qt %s", orphan = true, desc = "Openshot" }
+]
+losslesscut = [
+   { run = "losslesscut %s", orphan = true, desc = "LosslessCut" }
+]
+
+
 [open]
 prepend_rules = [
-  { mime = "text/*", use = "edit"},
+  { mime = "text/*", use = ["edit", "zed"] },
+  { mime = "video/*", use = ["play","losslesscut","openshot"] },
 ]

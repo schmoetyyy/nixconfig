@@ -4,13 +4,13 @@
 
 { config, lib, pkgs, inputs, ... }:
 let
-  sddm-astronaut = pkgs.sddm-astronaut.override {
-	embeddedTheme = "japanese_aesthetic";
-	#themeConfig = {
-	 # HeaderTextColor = "#d5c4a1";
-	 # Background = "home/schmoetyyy/wallpapers/Faroeste.jpg";
-	#};
-  };
+#  sddm-astronaut = pkgs.sddm-astronaut.override {
+#	embeddedTheme = "japanese_aesthetic";
+#	themeConfig = {
+#	  HeaderTextColor = "#d5c4a1";
+#	  Background = "home/schmoetyyy/nixconfig/home/qhd-dots/wallpapers/umbrella.png";
+#	};
+#  };
 in
 {
   imports =
@@ -116,23 +116,39 @@ in
   # Define a user account. Don't forget to set a password with ‘passwd’.
    users.users.schmoetyyy = {
      isNormalUser = true;
-     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+     extraGroups = [ "wheel" "ydotool" ]; # Enable ‘sudo’ for the user.
      packages = with pkgs; [
        tree
      ];
    };
-
-
+   
   services.displayManager.sddm = {
     enable = true;
-    package = pkgs.kdePackages.sddm; 
-    extraPackages = [ sddm-astronaut ];
-    theme = "sddm-astronaut-theme";
+    #wayland.enable = true;
+
+    package = pkgs.kdePackages.sddm;
+#    extraPackages = with pkgs; [
+#      sddm-astronaut
+#      kdePackages.qtmultimedia # Required for video backgrounds/audio
+#    ];
+#    theme = "sddm-astronaut-theme";
   };
-  services.gnome.gnome-keyring.enable = true; 
+
+  services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 
-  programs.firefox.enable = false;
+  services.printing.enable = true;
+  services.printing.drivers = with pkgs; [
+    gutenprint
+    hplip
+  ];
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  programs.firefox.enable = true;
   programs.localsend.enable = true;
   programs.hyprland = {
     enable = true;
@@ -140,67 +156,73 @@ in
     xwayland.enable = true;
   };
 
-programs.steam = {
-  enable = true;
-  remotePlay.openFirewall = true; # optional
-  dedicatedServer.openFirewall = true; # optional
-};
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+  };
 
-programs.gamemode.enable = true;
+  programs.gpu-screen-recorder.enable = true;
 
-programs.gpu-screen-recorder.enable = true;
+  programs.ydotool.enable = true;
 
+  nix.extraOptions = ''
+    !include ~/.security/nixos/github-token.conf
+  '';
 
-nix.extraOptions = ''
-  !include ~/.security/nixos/github-token.conf
-'';
-
-   environment.systemPackages = with pkgs; [
-     vim
-     wget
-     kitty
-     fastfetch
-     zed-editor
-     git
-     zip
-     unzip
-     rofi
-     qogir-icon-theme
-     hyprpaper
-     pavucontrol
-     sddm-astronaut
-     protonup-qt
-     prismlauncher
-     file-roller
-     spotify
-     discord
-     pinta
-     seahorse
-     yazi
-     swaynotificationcenter
-     cliphist
-     wl-clipboard
-     hyprpicker
-     hyprsunset
-     gimp
-     vlc
-     waybar
-     resources
-     wl-crosshair
-     hyprshot
-     easyeffects
-     heroic
-     networkmanagerapplet
-     gamemode
-     gamescope
-     gpu-screen-recorder-gtk
-     libnotify
-     ffmpeg
-     tor-browser
-     ] ++ [
+  environment.systemPackages = with pkgs; [
+    vim
+    wget
+    kitty
+    fastfetch
+    zed-editor
+    hyprpaper
+#    sddm-astronaut
+    git
+    zip
+    unzip
+    rofi
+    qogir-icon-theme
+    pavucontrol
+    protonup-qt
+    (prismlauncher.override {
+    jdks = [ jdk25 jdk21 jdk17 jdk8 ];
+    })
+    file-roller #für zip
+    spotify
+    discord
+    pinta
+    seahorse  #passwörter gui
+    yazi
+    swaynotificationcenter
+    cliphist
+    wl-clipboard
+    hyprpicker
+    hyprsunset
+    gimp
+    vlc
+    waybar
+    resources
+    wl-crosshair
+    hyprshot
+    easyeffects
+    heroic
+    networkmanagerapplet #für network gui
+    gpu-screen-recorder-gtk
+    libnotify
+    ffmpeg #zum video cut beim clippen
+    tor-browser
+    godot
+    qogir-theme
+    libreoffice
+    stremio-linux-shell
+    evince   #pdf reader
+    #openshot-qt
+    losslesscut
+    socat  #für socket reading
+  ] ++ [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-     ];
-
+  ];
   fonts.packages = with pkgs; [
      nerd-fonts.jetbrains-mono
      jetbrains-mono
@@ -217,14 +239,14 @@ nix.extraOptions = ''
       enable = true;
       enable32Bit = true;
     };
-      environment.sessionVariables = {
-    # Erlaubt Vulkan, mehr VRAM zu belegen (sehr wichtig für ARK)
-   # RADV_FORCE_VULKAN_ICD = "radv";
-    # Bessere Performance bei einigen UE5-Spielen
-    PROTON_ENABLE_NVAPI = "1";
-    # Verhindert, dass Steam-Hardware-Beschleunigung streikt
-    STEAM_ENABLE_COMPAT_TOOL = "1";
-  };
+   #environment.sessionVariables = {
+   #Erlaubt Vulkan, mehr VRAM zu belegen (sehr wichtig für ARK)
+   #RADV_FORCE_VULKAN_ICD = "radv";
+   #Bessere Performance bei einigen UE5-Spielen
+   #PROTON_ENABLE_NVAPI = "1";
+   #Verhindert, dass Steam-Hardware-Beschleunigung streikt
+   #STEAM_ENABLE_COMPAT_TOOL = "1";
+   # };
   
 
   # Some programs need SUID wrappers, can be configured further or are

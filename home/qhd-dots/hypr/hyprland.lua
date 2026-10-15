@@ -57,6 +57,7 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("gpu-screen-recorder -w screen -f 60 -a default_output -r 300 -c mp4 -o ~/Videos/Replays -df yes >> ~/.cache/gsr-replay.log 2>&1")
 --   hl.exec_cmd("pkill waybar ; sleep 1 ; waybar")
    hl.exec_cmd("wl-paste --watch cliphist store")
+   hl.exec_cmd(os.getenv("HOME") .. "/nixconfig/home/qhd-dots/scripts/lib/ark-toggle-bind.sh")
  end)
 
 
@@ -283,14 +284,15 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen("maximized", "toggle"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/hypr/scripts/toggle-sunset.sh"))
+hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/toggle-sunset.sh"))
+hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/brightness.sh"))
 
 hl.bind(mainMod .. " + SHIFT + C" , hl.dsp.exec_cmd("hyprpicker --autocopy"))
 hl.bind(mainMod .. " + C" , hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/crosshairs/toggle-crosshair.sh"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -m output -m DP-3 -o ~/Pictures/screenshots --silent"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m output -m DP-3 -o ~/Pictures/screenshots --silent"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/screenshots --silent"))
 
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("~/.config/rofi/network.sh"))
 
@@ -299,10 +301,14 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+
+--hl.bind("CTRL + mouse:273", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/take-all.sh"))
+
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
+    hl.bind(mainMod .. " + ALT + " .. key,     hl.dsp.window.move({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 

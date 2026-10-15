@@ -3,9 +3,8 @@
 # Funktion für den Scan
 do_scan() {
     notify-send "Bluetooth" "Searching for devices in Area..." -t 3000
-    timeout 5 bluetoothctl scan on > /dev/null 2>&1
+    ( echo "scan on"; sleep 8; echo "scan off" ) | bluetoothctl > /dev/null 2>&1
 }
-
 # Einmal kurz scannen beim ersten Start, damit nicht alles leer ist
 timeout 2 bluetoothctl scan on > /dev/null 2>&1
 
