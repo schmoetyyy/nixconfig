@@ -220,6 +220,7 @@ in
     #openshot-qt
     losslesscut
     socat  #für socket reading
+    #opendrop  #airdrop für linux
   ] ++ [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
