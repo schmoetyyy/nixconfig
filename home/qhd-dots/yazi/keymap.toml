@@ -137,6 +137,7 @@ keymap = [
 	# Tabs
 	{ on = [ "t", "t" ], run = ["tab_create --current", "plugin autosave"] ,     desc = "Create a new tab in CWD" },
 	{ on = [ "t", "r" ], run = ["tab_rename --interactive", "plugin autosave"] , desc = "Rename current tab" },
+  { on = "T", run = "shell --orphan -- kitty", desc = "Open Kitty here" },
 
 	{ on = "1", run =[ "tab_switch 0", "plugin autosave"], desc = "Switch to first tab" },
 	{ on = "2", run =[ "tab_switch 1", "plugin autosave"], desc = "Switch to second tab" },

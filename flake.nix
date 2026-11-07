@@ -12,11 +12,6 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-<<<<<<< HEAD
-    
-=======
-
->>>>>>> f2fb3c7 (added so much)
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";

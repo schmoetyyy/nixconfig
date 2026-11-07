@@ -17,6 +17,7 @@ items=(
   "zed:.config/zed" 
   ".bashrc:.bashrc"
   ".vimrc:.vimrc"
+  "spotify-player/app.toml:.config/spotify-player/app.toml"
 )
 
 for item in "${items[@]}"; do

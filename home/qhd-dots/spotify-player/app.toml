@@ -1,0 +1,5 @@
+client_id = "e7f57fbcad854e3aafb60982cd65e344"
+login_redirect_uri = "http://127.0.0.1:8989/login"
+enable_streaming = "Never"
+theme = "dracula"
+enable_notify = false

@@ -107,7 +107,10 @@ in
    alsa.support32Bit = true;
   };
 
-   hardware.bluetooth.enable = true;
+   hardware.bluetooth = {
+     enable = true;
+     powerOnBoot = false;
+   };
    services.blueman.enable = true;
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -116,7 +119,7 @@ in
   # Define a user account. Don't forget to set a password with ‘passwd’.
    users.users.schmoetyyy = {
      isNormalUser = true;
-     extraGroups = [ "wheel" "ydotool" ]; # Enable ‘sudo’ for the user.
+     extraGroups = [ "wheel" "ydotool" "librepods" ]; # Enable ‘sudo’ for the user.
      packages = with pkgs; [
        tree
      ];
@@ -166,6 +169,19 @@ in
 
   programs.ydotool.enable = true;
 
+  programs.librepods.enable = true;
+
+  programs.nix-ld = {
+   enable = true;
+   libraries = with pkgs; [
+      pipewire
+      libpulseaudio
+      alsa-lib
+     openssl
+     stdenv.cc.cc.lib
+   ];
+  };
+
   nix.extraOptions = ''
     !include ~/.security/nixos/github-token.conf
   '';
@@ -185,11 +201,10 @@ in
     qogir-icon-theme
     pavucontrol
     protonup-qt
-    (prismlauncher.override {
-    jdks = [ jdk25 jdk21 jdk17 jdk8 ];
-    })
+    prismlauncher 
     file-roller #für zip
-    spotify
+    #spotify
+    spotify-player
     discord
     pinta
     seahorse  #passwörter gui
@@ -212,7 +227,7 @@ in
     libnotify
     ffmpeg #zum video cut beim clippen
     tor-browser
-    godot
+    #godot
     qogir-theme
     libreoffice
     stremio-linux-shell
@@ -221,6 +236,17 @@ in
     losslesscut
     socat  #für socket reading
     #opendrop  #airdrop für linux
+    (writeShellScriptBin "soloist-fw" ''
+      set -eu
+      case "$1" in open|close) ;; *) exit 1 ;; esac
+      case "$2" in ""|*[!0-9]*) exit 1 ;; esac
+      [ "$2" -ge 1024 ] && [ "$2" -le 65535 ] || exit 1
+      if [ "$1" = open ]; then
+        ${iptables}/bin/iptables -I nixos-fw -p tcp -s 192.168.0.0/24 --dport "$2" -j nixos-fw-accept
+      else
+        ${iptables}/bin/iptables -D nixos-fw -p tcp -s 192.168.0.0/24 --dport "$2" -j nixos-fw-accept
+      fi
+    '')
   ] ++ [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
@@ -229,6 +255,14 @@ in
      jetbrains-mono
      nerd-fonts.iosevka
   ];
+  
+  security.sudo.extraRules = [{
+    users = [ "schmoetyyy" ];
+    commands = [{
+      command = "/run/current-system/sw/bin/soloist-fw";
+      options = [ "NOPASSWD" ];
+   }];
+  }];
 
   services.xserver.videoDrivers = [ "amdgpu" ];
   hardware.cpu.amd.updateMicrocode = true;
@@ -263,9 +297,9 @@ in
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
- networking.firewall = {
-    allowedTCPPorts = [ 53317 ];
-    allowedUDPPorts = [ 53317 ];
+  networking.firewall = {
+    allowedUDPPorts = [ 53317 5353 ];
+    allowedTCPPorts = [ 37139 ];
   };
 
   # Copy the NixOS configuration file and link it from the resulting system

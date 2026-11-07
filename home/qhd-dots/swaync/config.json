@@ -1,5 +1,7 @@
 {
   "positionX": "right", 
   "positionY": "top",
-  "fit-to-screen": false
+  "fit-to-screen": false,
+  "timeout-low": 3,
+  "timeout": 6
 }

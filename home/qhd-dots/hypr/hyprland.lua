@@ -58,6 +58,7 @@ hl.on("hyprland.start", function ()
 --   hl.exec_cmd("pkill waybar ; sleep 1 ; waybar")
    hl.exec_cmd("wl-paste --watch cliphist store")
    hl.exec_cmd(os.getenv("HOME") .. "/nixconfig/home/qhd-dots/scripts/lib/ark-toggle-bind.sh")
+   hl.exec_cmd("~/nixconfig/home/qhd-dots/scripts/waybar/bluetooth-start.sh")
  end)
 
 
@@ -122,7 +123,7 @@ hl.config({
 
     decoration = {
         rounding       = 0,
-        rounding_power = 0,
+        rounding_power = 1,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1,
@@ -275,17 +276,26 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + SHIFT + CTRL + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+
+
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("/home/schmoetyyy/nixconfig/home/qhd-dots/scripts/spotifysoloist.sh"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("kitty -e spotify_player"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("/home/schmoetyyy/.local/opt/soloist/soloist ctl next"))
+hl.bind(mainMod .. " + XF86AudioNext", hl.dsp.exec_cmd("/home/schmoetyyy/.local/opt/soloist/soloist ctl pause"))
+
+
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. "+ SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + SHIFT  + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen("maximized", "toggle"))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen("toggle-maximized"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/waybar/bluetooth.sh"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/toggle-sunset.sh"))
-hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/brightness.sh"))
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/brightness.sh"))
 
 hl.bind(mainMod .. " + SHIFT + C" , hl.dsp.exec_cmd("hyprpicker --autocopy"))
 hl.bind(mainMod .. " + C" , hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/crosshairs/toggle-crosshair.sh"))
@@ -395,6 +405,7 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
 hl.window_rule({
   name = "meinprogramm-perf",
   match = { class = "steam_app_2399830" },
@@ -402,4 +413,10 @@ hl.window_rule({
   opacity    = "1.0 override 1.0 override",
   no_shadow  = true,
   no_anim    = true,
+})
+
+hl.window_rule({
+    name      = "librepods-to-ws10",
+    match     = { class = "^me\\.kavishdevar\\.librepods$" },
+    workspace = "10 silent",
 })
