@@ -63,6 +63,7 @@ keymap = [
 	{ on = "O",         run = "open --interactive",          desc = "Open selected files interactively" },
 	{ on = "<Enter>",   run = "open",                        desc = "Open selected files" },
 	{ on = "<S-Enter>", run = "open --interactive",          desc = "Open selected files interactively" },
+	{ on = "E",         run = "shell --block -- %h",         desc = "Execute File" },
 	{ on = "y",         run = "yank",                        desc = "Yank selected files (copy)" },
 	{ on = "x",         run = "yank --cut",                  desc = "Yank selected files (cut)" },
 	{ on = "p",         run = "paste",                       desc = "Paste yanked files" },
@@ -98,6 +99,7 @@ keymap = [
 	{ on = [ "c", "d" ], run = "copy dirname",          desc = "Copy directory URL" },
 	{ on = [ "c", "f" ], run = "copy filename",         desc = "Copy filename" },
 	{ on = [ "c", "n" ], run = "copy name_without_ext", desc = "Copy filename without extension" },
+	{ on = [ "c", "t" ], run = 'shell -- [ -f "%h" ] && wl-copy < "%h"',         desc = "Copy all text in the file" },
 
 	# Filter
 	{ on = "f", run = "plugin smart-filter", desc = "Filter files" },
@@ -259,17 +261,17 @@ keymap = [
 	{ on = "<C-b>",   run = "move -1", desc = "Move back a character" },
 	{ on = "<C-f>",   run = "move 1",  desc = "Move forward a character" },
 
-	# Word-wise movement
-	{ on = "b",         run = "backward",                    desc = "Move back to the start of the current or previous word" },
-	{ on = "B",         run = "backward --far",              desc = "Move back to the start of the current or previous WORD" },
-	{ on = "w",         run = "forward",                     desc = "Move forward to the start of the next word" },
-	{ on = "W",         run = "forward --far",               desc = "Move forward to the start of the next WORD" },
-	{ on = "e",         run = "forward --end-of-word",       desc = "Move forward to the end of the current or next word" },
-	{ on = "E",         run = "forward --far --end-of-word", desc = "Move forward to the end of the current or next WORD" },
-	{ on = "<A-b>",     run = "backward",                    desc = "Move back to the start of the current or previous word" },
-	{ on = "<A-f>",     run = "forward --end-of-word",       desc = "Move forward to the end of the current or next word" },
-	{ on = "<C-Left>",  run = "backward",                    desc = "Move back to the start of the current or previous word" },
-	{ on = "<C-Right>", run = "forward --end-of-word",       desc = "Move forward to the end of the current or next word" },
+  # Word-wise movement
+#	{ on = "b",         run = "backward",                    desc = "Move back to the start of the current or previous word" },
+#	{ on = "B",         run = "backward --far",              desc = "Move back to the start of the current or previous WORD" },
+#	{ on = "w",         run = "forward",                     desc = "Move forward to the start of the next word" },
+#	{ on = "W",         run = "forward --far",               desc = "Move forward to the start of the next WORD" },
+#	{ on = "e",         run = "forward --end-of-word",       desc = "Move forward to the end of the current or next word" },
+#	{ on = "E",         run = "forward --far --end-of-word", desc = "Move forward to the end of the current or next WORD" },
+#	{ on = "<A-b>",     run = "backward",                    desc = "Move back to the start of the current or previous word" },
+#	{ on = "<A-f>",     run = "forward --end-of-word",       desc = "Move forward to the end of the current or next word" },
+#	{ on = "<C-Left>",  run = "backward",                    desc = "Move back to the start of the current or previous word" },
+#	{ on = "<C-Right>", run = "forward --end-of-word",       desc = "Move forward to the end of the current or next word" },
 
 	# Line-wise movement
 	{ on = "0",      run = "move bol",        desc = "Move to the BOL" },

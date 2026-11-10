@@ -279,10 +279,11 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + CTRL + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("/home/schmoetyyy/nixconfig/home/qhd-dots/scripts/spotifysoloist.sh"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("/home/schmoetyyy/nixconfig/home/qhd-dots/scripts/spotify/spotifysoloist.sh"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("kitty -e spotify_player"))
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("/home/schmoetyyy/.local/opt/soloist/soloist ctl next"))
-hl.bind(mainMod .. " + XF86AudioNext", hl.dsp.exec_cmd("/home/schmoetyyy/.local/opt/soloist/soloist ctl pause"))
+hl.bind(mainMod .. " + XF86AudioNext", hl.dsp.exec_cmd("/home/schmoetyyy/nixconfig/home/qhd-dots/scripts/spotify/soloist-playpause.sh"))
+hl.bind("code:208", hl.dsp.exec_cmd("/home/schmoetyyy/nixconfig/home/qhd-dots/scripts/spotify/soloist-playpause.sh"))
 
 
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -290,12 +291,13 @@ hl.bind(mainMod .. "+ SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT  + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/drun.sh"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen("toggle-maximized"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/waybar/bluetooth.sh"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/toggle-sunset.sh"))
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/brightness.sh"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/scripts/script-launcher.sh"))
 
 hl.bind(mainMod .. " + SHIFT + C" , hl.dsp.exec_cmd("hyprpicker --autocopy"))
 hl.bind(mainMod .. " + C" , hl.dsp.exec_cmd("~/nixconfig/home/qhd-dots/crosshairs/toggle-crosshair.sh"))
@@ -419,4 +421,10 @@ hl.window_rule({
     name      = "librepods-to-ws10",
     match     = { class = "^me\\.kavishdevar\\.librepods$" },
     workspace = "10 silent",
+})
+hl.layer_rule({
+    match = { namespace = "rofi" },
+    animation = "popin 80%",      -- oder "popin 80%", "slide top" usw.
+    blur = true,
+    ignore_alpha = 0.3,
 })

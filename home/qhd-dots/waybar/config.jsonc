@@ -78,7 +78,7 @@
   },
   "custom/power":{
    "format": "⏻",
-   "on-click": "~/nixconfig/home/qhd-dots/rofi/powermenu.sh",
+   "on-click": "~/nixconfig/home/qhd-dots/scripts/waybar/powermenu.sh",
    "tooltip": false
   },
 
@@ -90,7 +90,7 @@
    "format-icons": {
     "": "󰤨"
   },
-  "on-click": "nm-connection-editor",
-  "on-click-right": "~/nixconfig/home/qhd-dots/rofi/network.sh"
+  "on-click-right": "nm-connection-editor",
+  "on-click": "~/nixconfig/home/qhd-dots/scripts/waybar/network.sh"
   }
 }

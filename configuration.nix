@@ -30,6 +30,10 @@ in
 #  boot.kernelParams = [ "fsck.mode=force" ];
 #  boot.initrd.checkJournalingFS = true;
 
+  swapDevices = [ { device = "/swapfile"; size = 16 * 1024; } ];
+  boot.resumeDevice = "/dev/disk/by-uuid/...";
+  boot.kernelParams = [ "resume_offset=..." ];  # nur bei Swap-Datei
+
   # IPv6 systemweit deaktivieren
   boot.kernel.sysctl = {
     "net.ipv6.conf.all.disable_ipv6" = 1;
@@ -199,6 +203,7 @@ in
     unzip
     rofi
     qogir-icon-theme
+    papirus-icon-theme
     pavucontrol
     protonup-qt
     prismlauncher 

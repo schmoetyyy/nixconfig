@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# Toggle Bluetooth
+
 MAC_RE='([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}'
 
 start_librepods() {

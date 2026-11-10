@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+#hide
+
 ASA_CLASS="steam_app_2399830"
 ASE_CLASS="steam_app_346110"
 TAKE_ALL="/home/schmoetyyy/nixconfig/home/qhd-dots/scripts/take-all.sh"

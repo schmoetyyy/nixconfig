@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+
+# ARK Take All
+
 export YDOTOOL_SOCKET=/run/ydotoold/socket
 
 ASA_CLASS="steam_app_2399830"

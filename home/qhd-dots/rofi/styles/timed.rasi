@@ -1,0 +1,63 @@
+configuration {
+    show-icons: false;
+}
+
+* {
+    font:             "JetBrainsMono Nerd Font 12";
+    background:       #282524;
+    background-alt:   #3a3634;
+    foreground:       #fbf1c7;
+    selected:         #fabd2f;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            420px;
+    border-radius:    15px;
+    background-color: @background;
+}
+
+mainbox {
+    padding:          20px;
+    spacing:          15px;
+    background-color: transparent;
+    children:         [ "inputbar", "message" ];
+}
+
+inputbar {
+    padding:          15px;
+    spacing:          10px;
+    border-radius:    10px;
+    background-color: @selected;
+    text-color:       @background;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: inherit;
+    text-color:       inherit;
+}
+
+entry {
+    background-color: inherit;
+    text-color:       inherit;
+    placeholder:      "";
+    placeholder-color: inherit;
+}
+
+message {
+    padding:          12px;
+    border-radius:    10px;
+    background-color: @background-alt;
+}
+
+textbox {
+    background-color: inherit;
+    text-color:       @foreground;
+    horizontal-align: 0.5;
+}
+
+listview {
+    enabled:          false;
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env nix-shell
 #! nix-shell -i bash -p pulseaudio jq
+# Switch Audio Controller
 
 CARD_DESC="Starship/Matisse HD Audio Controller"
 A="output:iec958-stereo+input:analog-stereo"   # Digital Stereo (IEC958) + Analog Input
