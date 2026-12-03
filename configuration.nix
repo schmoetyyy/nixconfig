@@ -41,7 +41,19 @@ in
     "vm.swappiness" = 10;
   #  "vm.max_map_count" = 2147483647;
   };
+  chaotic.cachyos-eac.enable = true;
 
+specialisation.eac.configuration = { pkgs, ... }: {
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+
+  nixpkgs.config.allowUnfreePackages = [
+    "epic-games-launcher"
+  ];
+
+  environment.systemPackages = [
+    pkgs.epic-games-launcher
+  ];
+};
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 

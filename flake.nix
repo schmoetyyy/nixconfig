@@ -8,6 +8,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,6 +34,7 @@
       modules = [
         ./configuration.nix
 
+        inputs.chaotic.nixosModules.default
         inputs.qylock.nixosModules.default
         {
           services.displayManager.sddm.enable = true;
