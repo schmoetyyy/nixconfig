@@ -16,10 +16,17 @@ openshot = [
 losslesscut = [
    { run = "losslesscut %s", orphan = true, desc = "LosslessCut" }
 ]
+vlc = [
+   { run = "vlc %s", orphan = true, desc = "VLC" }
+]
+evince = [
+  { run = "evince %s", orphan = true, desc = "Evince"}
+]
 
 
 [open]
 prepend_rules = [
   { mime = "text/*", use = ["edit", "zed"] },
-  { mime = "video/*", use = ["play","losslesscut","openshot"] },
+  { mime = "video/*", use = ["vlc","losslesscut","openshot"] },
+  { mime = "application/pdf", use = ["evince"] },
 ]

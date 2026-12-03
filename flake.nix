@@ -16,10 +16,11 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-   qylock = {
+    qylock = {
       url = "github:Darkkal44/qylock";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak?ref=v0.7.0";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
@@ -30,7 +31,7 @@
       modules = [
         ./configuration.nix
 
-                inputs.qylock.nixosModules.default
+        inputs.qylock.nixosModules.default
         {
           services.displayManager.sddm.enable = true;
           #services.displayManager.sddm.wayland.enable = true;
@@ -40,6 +41,15 @@
             theme = "women-umbrella";
             sddm.enable = true;
             quickshell.enable = true;
+          };
+        }
+
+        # Sober (Roblox) via declarative Flatpak
+        inputs.nix-flatpak.nixosModules.nix-flatpak
+        {
+          services.flatpak = {
+            enable = true;
+            packages = [ "org.vinegarhq.Sober" ];
           };
         }
 

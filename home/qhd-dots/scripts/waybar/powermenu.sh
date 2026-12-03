@@ -75,7 +75,7 @@ run_cmd() {
 				systemctl hybrid-sleep
 				;;
 			--logout)
-				hyprctl dispatch exit
+				uwsm stop
 				;;
 		esac
 	else

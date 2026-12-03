@@ -26,13 +26,11 @@ in
   boot.loader.grub.useOSProber = false;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.kernelPackages = pkgs.linuxPackages_zen;
-#  boot.kernelParams = [ "fsck.mode=force" ];
-#  boot.initrd.checkJournalingFS = true;
+  boot.kernelPackages = pkgs.linuxPackages;
 
   swapDevices = [ { device = "/swapfile"; size = 16 * 1024; } ];
-  boot.resumeDevice = "/dev/disk/by-uuid/...";
-  boot.kernelParams = [ "resume_offset=..." ];  # nur bei Swap-Datei
+#  boot.resumeDevice = "/dev/disk/by-uuid/...";
+#  boot.kernelParams = [ "resume_offset=..." ];  # nur bei Swap-Datei
 
   # IPv6 systemweit deaktivieren
   boot.kernel.sysctl = {
@@ -44,6 +42,7 @@ in
   #  "vm.max_map_count" = 2147483647;
   };
 
+  
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.hostName = "snowline"; # Define your hostname.
@@ -85,7 +84,7 @@ in
     gc = {
       automatic = true;
       dates = "weekly";
-      options = "--delete-older-than 15d";
+      options = "--delete-older-than 10d";
     };
   };
 
@@ -196,6 +195,7 @@ in
     kitty
     fastfetch
     zed-editor
+    librewolf
     hyprpaper
 #    sddm-astronaut
     git
@@ -207,6 +207,7 @@ in
     pavucontrol
     protonup-qt
     prismlauncher 
+    osu-lazer
     file-roller #für zip
     #spotify
     spotify-player
@@ -241,6 +242,8 @@ in
     losslesscut
     socat  #für socket reading
     #opendrop  #airdrop für linux
+    opencode
+    claude-code
     (writeShellScriptBin "soloist-fw" ''
       set -eu
       case "$1" in open|close) ;; *) exit 1 ;; esac

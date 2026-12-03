@@ -9,6 +9,7 @@ alias cr='cd ~/.local/share/waylandcrosshair && ./crosshair 0.99 & disown'
 alias ki='pkill crosshair'
 alias clram='sync; echo 3 | sudo tee /proc/sys/vm/drop_caches'
 alias catcp='wl-copy <'
+alias nixclean='sudo nix-collect-garbage -d'
 PS1='\[\033[0;36m\]\w #\[\e[0m\] '
 fastfetch 
             
