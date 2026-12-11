@@ -16,17 +16,24 @@ in
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
+      inputs.epic-games-launcher.nixosModules.default
     ];
 
   # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = false;
-  boot.loader.grub.enable = true;
-  boot.loader.grub.efiSupport = true;
-  boot.loader.grub.device = "nodev";
-  boot.loader.grub.useOSProber = false;
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 5;   # the ESP fills up fast otherwise
+  boot.loader.grub.enable = false;
   boot.loader.efi.canTouchEfiVariables = true;
-
-  boot.kernelPackages = pkgs.linuxPackages;
+  
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+  boot.kernelParams = [
+    "lockdown=integrity"
+    "lsm=landlock,lockdown,yama,integrity,bpf"
+    "iommu.passthrough=0"
+    "amd_iommu=on"
+    "module.sig_enforce=1"
+    "sysctl.kernel.kexec_load_disabled=1"
+  ];
 
   swapDevices = [ { device = "/swapfile"; size = 16 * 1024; } ];
 #  boot.resumeDevice = "/dev/disk/by-uuid/...";
@@ -41,19 +48,12 @@ in
     "vm.swappiness" = 10;
   #  "vm.max_map_count" = 2147483647;
   };
+
   chaotic.cachyos-eac.enable = true;
 
-specialisation.eac.configuration = { pkgs, ... }: {
-  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
-
-  nixpkgs.config.allowUnfreePackages = [
-    "epic-games-launcher"
-  ];
-
-  environment.systemPackages = [
-    pkgs.epic-games-launcher
-  ];
-};
+  specialisation.eac.configuration = {
+    programs.epic-games-launcher.enable = true;
+  };
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -104,6 +104,8 @@ specialisation.eac.configuration = { pkgs, ... }: {
   services.xserver.xkb.layout = "de";
   services.xserver.enable = true;
   security.rtkit.enable = true;
+
+  security.polkit.enable = true;
 
 
   
@@ -207,8 +209,10 @@ specialisation.eac.configuration = { pkgs, ... }: {
     kitty
     fastfetch
     zed-editor
+    obsidian
     librewolf
     hyprpaper
+    polkit_gnome  #needed to start easy anti cheat
 #    sddm-astronaut
     git
     zip
@@ -286,7 +290,9 @@ specialisation.eac.configuration = { pkgs, ... }: {
 
   services.xserver.videoDrivers = [ "amdgpu" ];
   hardware.cpu.amd.updateMicrocode = true;
-  powerManagement.cpuFreqGovernor = "performance";
+  systemd.tmpfiles.rules = [
+    "w /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor - - - - performance"
+  ];
   hardware.opengl.enable = true;
   hardware.graphics.extraPackages = [ pkgs.libva-vdpau-driver ];
 

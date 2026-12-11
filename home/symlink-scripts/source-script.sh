@@ -18,6 +18,7 @@ items=(
   ".bashrc:.bashrc"
   ".vimrc:.vimrc"
   "spotify-player/app.toml:.config/spotify-player/app.toml"
+  "cliphist/.config/cliphist"
 )
 
 for item in "${items[@]}"; do

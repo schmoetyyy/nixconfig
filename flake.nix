@@ -24,6 +24,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak?ref=v0.7.0";
+    epic-games-launcher.url = "github:danielbodart/epic-games-launcher";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
