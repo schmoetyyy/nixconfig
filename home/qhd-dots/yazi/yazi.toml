@@ -20,13 +20,19 @@ vlc = [
    { run = "vlc %s", orphan = true, desc = "VLC" }
 ]
 evince = [
-  { run = "evince %s", orphan = true, desc = "Evince"}
+{ run = "evince %s", orphan = true, desc = "Evince"}
 ]
-
+pinta = [
+{ run = "pinta %s", orphan = true, desc = "Pinta"}
+]
+gimp = [
+{ run = "gimp %s", orphan = true, desc = "GIMP"}
+]
 
 [open]
 prepend_rules = [
   { mime = "text/*", use = ["edit", "zed"] },
   { mime = "video/*", use = ["vlc","losslesscut","openshot"] },
   { mime = "application/pdf", use = ["evince"] },
+  { mime = "image/*", use = ["pinta","gimp"] },
 ]

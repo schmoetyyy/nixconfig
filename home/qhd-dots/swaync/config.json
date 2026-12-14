@@ -1,7 +1,34 @@
 {
-  "positionX": "right", 
+  "positionX": "right",
   "positionY": "top",
   "fit-to-screen": false,
+  "control-center-width": 480,
+  "control-center-height": 900,
+  "control-center-margin-top": 20,
+  "control-center-margin-right": 20,
+  "notification-window-width": 420,
   "timeout-low": 3,
-  "timeout": 6
+  "timeout": 6,
+  "widgets": ["title", "buttons-grid", "dnd", "mpris", "volume", "notifications"],
+  "widget-config": {
+    "title": {
+      "text": "󰂚  Notifications",
+      "clear-all-button": true,
+      "button-text": "󰎟  Clear"
+    },
+    "buttons-grid": {
+      "buttons-per-row": 5,
+      "actions": [
+        { "label": "󰤨", "command": "swaync-client -cp; $HOME/nixconfig/home/qhd-dots/scripts/waybar/network.sh >/dev/null 2>&1" },
+        { "label": "󰂯", "command": "swaync-client -cp; $HOME/nixconfig/home/qhd-dots/scripts/waybar/bluetooth.sh >/dev/null 2>&1" },
+        { "label": "󰕾", "command": "swaync-client -cp; pwvucontrol >/dev/null 2>&1" },
+        { "label": "󰖔", "command": "$HOME/nixconfig/home/qhd-dots/scripts/toggle-sunset.sh >/dev/null 2>&1" },
+        { "label": "󰐥", "command": "swaync-client -cp; $HOME/nixconfig/home/qhd-dots/scripts/waybar/powermenu.sh >/dev/null 2>&1" }
+      ]
+    },
+    "dnd": { "text": "Do Not Disturb" },
+    "mpris": { "autohide": true, "show-album-art": "when-available" },
+    "volume": { "label": "󰕾" },
+    "notifications": { "vexpand": true }
+  }
 }

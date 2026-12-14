@@ -16,7 +16,6 @@ in
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
-      inputs.epic-games-launcher.nixosModules.default
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -51,9 +50,10 @@ in
 
   chaotic.cachyos-eac.enable = true;
 
-  specialisation.eac.configuration = {
-    programs.epic-games-launcher.enable = true;
-  };
+ # specialisation.eac.configuration = { pkgs, ... }: {
+ #   nixpkgs.config.allowUnfreePackages = [ "epic-games-launcher" ];
+ #   environment.systemPackages = [ pkgs.epic-games-launcher ];
+ # };
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -117,12 +117,18 @@ in
   # Enable CUPS to print documents.
   # services.printing.enable = true;
 
-  services.pipewire = {
-   enable = true;
-   pulse.enable = true;
-   alsa.enable = true;
-   alsa.support32Bit = true;
-  };
+   services.pipewire = {
+     enable = true;
+     alsa.enable = true;
+     alsa.support32Bit = true;
+     pulse.enable = true;
+   
+     wireplumber.extraConfig."11-bluetooth-policy" = {
+       "wireplumber.settings" = {
+         "bluetooth.autoswitch-to-headset-profile" = true;
+       };
+     };
+   };
 
    hardware.bluetooth = {
      enable = true;
@@ -147,11 +153,6 @@ in
     #wayland.enable = true;
 
     package = pkgs.kdePackages.sddm;
-#    extraPackages = with pkgs; [
-#      sddm-astronaut
-#      kdePackages.qtmultimedia # Required for video backgrounds/audio
-#    ];
-#    theme = "sddm-astronaut-theme";
   };
 
   services.gnome.gnome-keyring.enable = true;
@@ -220,7 +221,8 @@ in
     rofi
     qogir-icon-theme
     papirus-icon-theme
-    pavucontrol
+    pwvucontrol
+    pulseaudio
     protonup-qt
     prismlauncher 
     osu-lazer
@@ -258,8 +260,6 @@ in
     losslesscut
     socat  #für socket reading
     #opendrop  #airdrop für linux
-    opencode
-    claude-code
     (writeShellScriptBin "soloist-fw" ''
       set -eu
       case "$1" in open|close) ;; *) exit 1 ;; esac
@@ -293,7 +293,8 @@ in
   systemd.tmpfiles.rules = [
     "w /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor - - - - performance"
   ];
-  hardware.opengl.enable = true;
+  #hardware.opengl.enable = true;
+  hardware.graphics.enable = true;
   hardware.graphics.extraPackages = [ pkgs.libva-vdpau-driver ];
 
     hardware.graphics = {

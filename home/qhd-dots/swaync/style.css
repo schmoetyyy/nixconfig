@@ -1,56 +1,244 @@
-@define-color bg #282524;
-@define-color txt #fbf1c7;
-@define-color sel #fabd2f;
-@define-color bg-alt #504945;
+/* Gruvbox rice, passend zu rofi/styles/bluetooth.rasi */
 
-.notification {
-  background: @bg-alt;
-  color: @txt;
-  border-radius: 0px;
-  opacity: 1;
-  padding: 16px;
-  border: none;
-  margin-top: 20px;
-  margin-right: 20px;
-}
+@define-color bg      #282524;
+@define-color bg-alt  #3a3634;
+@define-color txt     #fbf1c7;
+@define-color muted   #a89984;
+@define-color sel     #fabd2f;
+@define-color urgent  #fb4934;
 
-.summary {
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: @sel;
-}
-
-.body {
-  color: @txt;
-  font-size: 11px;
-}
-
-.notification-default-action:hover {
-  background: @bg-alt;
-}
-
-.close-button {
-  background: @sel;
-  color: @bg;
+* {
+  font-family: "JetBrainsMono Nerd Font";
   text-shadow: none;
+}
+
+notificationwindow,
+blankwindow,
+.floating-notifications { background: transparent; padding: 12px 12px 0 0; }
+
+/* ---------- Control center ---------- */
+.control-center {
+  background: @bg;
+  color: @txt;
+  border: none;
+  border-radius: 15px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.widget {
+  margin: 6px 8px;
   padding: 0;
 }
 
-.notification-group {
-  background-color: transparent;
+/* Header mit Wallpaper */
+.widget-title {
+  padding: 96px 14px 14px 14px;
   border-radius: 10px;
+  background-image: url("file:///home/schmoetyyy/nixconfig/home/qhd-dots/wallpapers/wp1-sunset.jpg");
+  background-size: cover;
+  background-position: center 68%;
 }
 
-.control-center {
-  opacity: 1;
+.widget-title > label {
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: @sel;
+  color: @bg;
+}
+
+.widget-title > button {
+  font-size: 13px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: alpha(@bg, 0.93);
+  color: @txt;
+  box-shadow: none;
+}
+
+.widget-title > button:hover {
+  background: @sel;
+  color: @bg;
+}
+
+/* Schnellzugriff */
+.widget-buttons-grid flowbox { padding: 0; }
+.widget-buttons-grid flowboxchild { padding: 0 3px; }
+
+.widget-buttons-grid flowboxchild > button {
+  min-height: 52px;
+  font-size: 24px;
+  border: none;
+  border-radius: 10px;
+  background: @bg-alt;
+  color: @txt;
+  box-shadow: none;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: @sel;
+  color: @bg;
+}
+
+/* Do Not Disturb */
+.widget-dnd {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: @bg-alt;
+}
+
+.widget-dnd label {
+  font-size: 13px;
+  color: @txt;
+}
+
+switch {
+  border: none;
+  border-radius: 10px;
   background: @bg;
-  border-radius: 0px;
-  max-height: 900px;
-  min-height: 700px;
-  margin-top: 20px;
-  margin-right: 20px;
-  max-width: 650px;
-  min-width: 650px;
-  padding: 16px;
+}
+
+switch:checked { background: @sel; }
+
+switch slider {
+  border: none;
+  border-radius: 8px;
+  background: @muted;
+  box-shadow: none;
+}
+
+switch:checked slider { background: @bg; }
+
+/* Lautstärke */
+.widget-volume {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: @bg-alt;
+}
+
+.widget-volume label {
+  font-size: 18px;
+  color: @sel;
+}
+
+scale trough {
+  min-height: 8px;
+  border: none;
+  border-radius: 8px;
+  background: @bg;
+}
+
+scale highlight {
+  min-height: 8px;
+  border-radius: 8px;
+  background: @sel;
+}
+
+scale slider {
+  min-width: 16px;
+  min-height: 16px;
+  border: none;
+  border-radius: 100%;
+  background: @txt;
+  box-shadow: none;
+}
+
+/* Medienplayer */
+.widget-mpris .widget-mpris-player {
+  margin: 0;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.widget-mpris .mpris-overlay {
+  border-radius: 10px;
+  background: alpha(@bg, 0.82);
+}
+
+.widget-mpris-title { font-size: 14px; color: @sel; }
+.widget-mpris-subtitle { font-size: 12px; color: @txt; }
+
+/* ---------- Benachrichtigungen ---------- */
+.notification-group,
+.notification-group:focus,
+.notification-row,
+.notification-row:focus,
+.notification-row:hover { background: transparent; }
+
+.notification-row .notification-background { padding: 4px 8px; }
+
+.notification-row .notification-background .notification {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: @bg-alt;
+  box-shadow: none;
+}
+
+/* Popups brauchen einen Rand gegen das Wallpaper */
+.floating-notifications .notification-row .notification-background .notification {
+  background: @bg;
+  border-color: @bg-alt;
+}
+
+.notification-row .notification-background .notification.critical,
+.floating-notifications .notification-row .notification-background .notification.critical {
+  border-color: @urgent;
+}
+
+.notification .notification-default-action {
+  padding: 10px;
+  border-radius: 8px;
+  color: @txt;
+}
+
+.notification .notification-default-action:hover { background: alpha(@sel, 0.12); }
+
+.notification .summary { font-size: 13px; font-weight: bold; color: @sel; }
+.notification .body    { font-size: 12px; color: @txt; }
+.notification .time    { font-size: 11px; font-weight: normal; color: @muted; }
+
+.notification .image {
+  border-radius: 10px;
+  -gtk-icon-size: 48px;
+  margin-right: 10px;
+}
+
+.notification-alt-actions button,
+.notification-action > button {
+  border: none;
+  border-radius: 8px;
+  background: @bg;
+  color: @txt;
+}
+
+.notification-action > button:hover {
+  background: @sel;
+  color: @bg;
+}
+
+.close-button {
+  border-radius: 100%;
+  background: @sel;
+  color: @bg;
+}
+
+.close-button:hover { background: @txt; }
+
+.notification-group-headers,
+.notification-group-icon,
+.notification-group-header { color: @muted; font-size: 13px; }
+
+.notification-group-buttons button {
+  border: none;
+  border-radius: 8px;
+  background: @bg-alt;
+  color: @txt;
+}
+
+.control-center-list-placeholder {
+  color: @muted;
+  opacity: 1;
 }

@@ -50,8 +50,8 @@
     "tooltip-format": "{controller_alias}\t{controller_address}",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "on-click": "exec blueman-manager",
-    "on-click-right": "~/nixconfig/home/qhd-dots/scripts/waybar/bluetooth.sh"
+    "on-click-right": "exec blueman-manager",
+    "on-click": "~/nixconfig/home/qhd-dots/scripts/waybar/bluetooth.sh"
   },
   "pulseaudio": {
     "format": "{icon}",
@@ -61,8 +61,8 @@
     },
     "scroll-step": 1,
     "ignored-sinks": ["Easy Effects Sink"],
-    "on-click": "pavucontrol",
-    "on-click-right":"~/nixconfig/home/qhd-dots/scripts/audio-profile.sh"
+    "on-click": "pwvucontrol",
+   // "on-click-right":"~/nixconfig/home/qhd-dots/scripts/audio-profile.sh"
   },
   "custom/notifications": {
     "format": "",
